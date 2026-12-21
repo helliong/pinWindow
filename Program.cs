@@ -27,7 +27,8 @@ internal static class Program
             MessageBox.Show(
                 AppLocalization.Text(
                     "PinWindow уже запущен. Найдите его значок в системном трее.",
-                    "PinWindow is already running. Find its icon in the system tray."
+                    "PinWindow is already running. Find its icon in the system tray.",
+                    "PinWindow 已在运行。请在系统托盘中找到它的图标。"
                 ),
                 "PinWindow",
                 MessageBoxButtons.OK,
@@ -44,7 +45,7 @@ internal static class Program
         {
             MessageBox.Show(
                 exception.ToString(),
-                AppLocalization.Text("Ошибка PinWindow", "PinWindow Error"),
+                AppLocalization.Text("Ошибка PinWindow", "PinWindow Error", "PinWindow 错误"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
@@ -81,20 +82,21 @@ internal sealed class TrayApplicationContext : ApplicationContext
         var menu = new ContextMenuStrip();
 
         _toggleWindowItem = new ToolStripMenuItem(
-            AppLocalization.Text("Закрепить/открепить активное окно", "Pin/unpin active window"),
+            AppLocalization.Text("Закрепить/открепить активное окно", "Pin/unpin active window", "置顶或取消置顶活动窗口"),
             null,
             (_, _) => ToggleForegroundWindow()
         );
 
         _settingsItem = new ToolStripMenuItem(
-            AppLocalization.Text("Настройки…", "Settings…"),
+            AppLocalization.Text("Настройки…", "Settings…", "设置…"),
             null,
             (_, _) => OpenSettings()
         );
         _showButtonItem = new ToolStripMenuItem(
             AppLocalization.Text(
                 "Показывать кнопку у активного окна",
-                "Show button near active window"
+                "Show button near active window",
+                "在活动窗口旁显示图钉"
             )
         )
         {
@@ -108,7 +110,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
         _hotkeyLabel = new ToolStripMenuItem { Enabled = false };
 
         _exitItem = new ToolStripMenuItem(
-            AppLocalization.Text("Выход", "Exit"),
+            AppLocalization.Text("Выход", "Exit", "退出"),
             null,
             (_, _) => ExitThread()
         );
@@ -147,10 +149,11 @@ internal sealed class TrayApplicationContext : ApplicationContext
         {
             _notifyIcon.ShowBalloonTip(
                 2600,
-                AppLocalization.Text("PinWindow запущен", "PinWindow is running"),
+                AppLocalization.Text("PinWindow запущен", "PinWindow is running", "PinWindow 正在运行"),
                 AppLocalization.Text(
                     $"Откройте настройки двойным кликом по значку в трее. Горячая клавиша: {_settings.GetHotkey().DisplayText}.",
-                    $"Double-click the tray icon to open settings. Hotkey: {_settings.GetHotkey().DisplayText}."
+                    $"Double-click the tray icon to open settings. Hotkey: {_settings.GetHotkey().DisplayText}.",
+                    $"双击托盘图标打开设置。快捷键：{_settings.GetHotkey().DisplayText}。"
                 ),
                 ToolTipIcon.Info
             );
@@ -203,7 +206,8 @@ internal sealed class TrayApplicationContext : ApplicationContext
 
         _updateItem.Text = AppLocalization.Text(
             $"Скачать обновление v{versionText}",
-            $"Download update v{versionText}"
+            $"Download update v{versionText}",
+            $"下载更新 v{versionText}"
         );
 
         _updateItem.Visible = true;
@@ -242,7 +246,8 @@ internal sealed class TrayApplicationContext : ApplicationContext
                 exception.Message,
                 AppLocalization.Text(
                     "Не удалось открыть страницу обновления",
-                    "Failed to open update page"
+                    "Failed to open update page",
+                    "无法打开更新页面"
                 ),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
@@ -295,7 +300,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
                 _notifyIcon.ShowBalloonTip(
                     1500,
                     "PinWindow",
-                    AppLocalization.Text("Настройки сохранены.", "Settings saved."),
+                    AppLocalization.Text("Настройки сохранены.", "Settings saved.", "设置已保存。"),
                     ToolTipIcon.Info
                 );
             }
@@ -352,32 +357,36 @@ internal sealed class TrayApplicationContext : ApplicationContext
         {
             _toggleWindowItem.Text = AppLocalization.Text(
                 "Закрепить/открепить активное окно",
-                "Pin/unpin active window"
+                "Pin/unpin active window",
+                "置顶或取消置顶活动窗口"
             );
 
-            _settingsItem.Text = AppLocalization.Text("Настройки…", "Settings…");
+            _settingsItem.Text = AppLocalization.Text("Настройки…", "Settings…", "设置…");
 
             _showButtonItem.Text = AppLocalization.Text(
                 "Показывать кнопку у активного окна",
-                "Show button near active window"
+                "Show button near active window",
+                "在活动窗口旁显示图钉"
             );
             if (!string.IsNullOrWhiteSpace(_latestVersionText))
             {
                 _updateItem.Text = AppLocalization.Text(
                     $"Скачать обновление v{_latestVersionText}",
-                    $"Download update v{_latestVersionText}"
+                    $"Download update v{_latestVersionText}",
+                    $"下载更新 v{_latestVersionText}"
                 );
             }
 
-            _exitItem.Text = AppLocalization.Text("Выход", "Exit");
+            _exitItem.Text = AppLocalization.Text("Выход", "Exit", "退出");
 
             _notifyIcon.Text = AppLocalization.Text(
                 "PinWindow — закрепление окон",
-                "PinWindow — always on top"
+                "PinWindow — always on top",
+                "PinWindow — 窗口置顶"
             );
             _showButtonItem.Checked = _settings.ShowButton;
             _hotkeyLabel.Text =
-                $"{AppLocalization.Text("Горячая клавиша", "Hotkey")}: "
+                $"{AppLocalization.Text("Горячая клавиша", "Hotkey", "快捷键")}: "
                 + _settings.GetHotkey().DisplayText;
         }
         finally
@@ -395,7 +404,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
 
         var title = result.Success
             ? "PinWindow"
-            : AppLocalization.Text("Не удалось изменить окно", "Failed to change window");
+            : AppLocalization.Text("Не удалось изменить окно", "Failed to change window", "无法更改窗口的置顶状态");
 
         _notifyIcon.ShowBalloonTip(
             1300,
@@ -885,10 +894,11 @@ internal sealed class PinOverlayForm : Form
         _toolTip.SetToolTip(
             this,
             _isPinned
-                ? AppLocalization.Text("Открепить окно", "Unpin window")
+                ? AppLocalization.Text("Открепить окно", "Unpin window", "取消置顶")
                 : AppLocalization.Text(
                     "Закрепить поверх остальных окон",
-                    "Keep window always on top"
+                    "Keep window always on top",
+                    "保持窗口置顶"
                 )
         );
         if (needsRender)
@@ -1809,7 +1819,7 @@ internal static class WindowPinning
         if (window == IntPtr.Zero || !NativeMethods.IsWindow(window))
         {
             return ToggleResult.Error(
-                AppLocalization.Text("Окно не найдено.", "Window not found.")
+                AppLocalization.Text("Окно не найдено.", "Window not found.", "找不到窗口。")
             );
         }
 
@@ -1820,7 +1830,8 @@ internal static class WindowPinning
             return ToggleResult.Error(
                 AppLocalization.Text(
                     "Рабочий стол и панель задач закреплять нельзя.",
-                    "The desktop and taskbar cannot be pinned."
+                    "The desktop and taskbar cannot be pinned.",
+                    "无法置顶桌面和任务栏。"
                 )
             );
         }
@@ -1846,7 +1857,8 @@ internal static class WindowPinning
             return ToggleResult.Error(
                 AppLocalization.Text(
                     $"Windows не разрешила изменить окно: {error.Message}",
-                    $"Windows did not allow the window to be changed: {error.Message}"
+                    $"Windows did not allow the window to be changed: {error.Message}",
+                    $"Windows 不允许更改该窗口的置顶状态：{error.Message}"
                 )
             );
         }
@@ -1854,8 +1866,8 @@ internal static class WindowPinning
         var title = WindowText.GetWindowTitle(window);
 
         var action = wasTopMost
-            ? AppLocalization.Text("Откреплено", "Unpinned")
-            : AppLocalization.Text("Закреплено поверх окон", "Pinned on top");
+            ? AppLocalization.Text("Откреплено", "Unpinned", "已取消置顶")
+            : AppLocalization.Text("Закреплено поверх окон", "Pinned on top", "已置顶");
         return ToggleResult.Ok($"{action}: {title}");
     }
 

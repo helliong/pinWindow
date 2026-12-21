@@ -5,6 +5,13 @@ namespace PinWindow;
 
 internal sealed class SettingsForm : Form
 {
+    private static readonly (string Code, string Label)[] Languages =
+    {
+        ("ru", "Русский"),
+        ("en", "English"),
+        ("zh", "简体中文"),
+    };
+
     private readonly Func<AppSettings, string?> _applySettings;
 
     private readonly CheckBox _controlCheckBox;
@@ -30,7 +37,7 @@ internal sealed class SettingsForm : Form
         _applySettings = applySettings;
         _selectedColor = settings.GetActiveColor();
 
-        Text = AppLocalization.Text("Настройки PinWindow", "PinWindow Settings");
+        Text = AppLocalization.Text("Настройки PinWindow", "PinWindow Settings", "PinWindow 设置");
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
@@ -57,7 +64,7 @@ internal sealed class SettingsForm : Form
 
         var heading = new Label
         {
-            Text = AppLocalization.Text("Настройки PinWindow", "PinWindow Settings"),
+            Text = AppLocalization.Text("Настройки PinWindow", "PinWindow Settings", "PinWindow 设置"),
             AutoSize = true,
             Font = new Font(Font.FontFamily, 16F, FontStyle.Bold),
             Margin = new Padding(0, 0, 0, 4),
@@ -68,7 +75,8 @@ internal sealed class SettingsForm : Form
         {
             Text = AppLocalization.Text(
                 "Изменения сохраняются в %AppData%\\PinWindow\\settings.json",
-                "Settings are saved to %AppData%\\PinWindow\\settings.json"
+                "Settings are saved to %AppData%\\PinWindow\\settings.json",
+                "设置保存在 %AppData%\\PinWindow\\settings.json"
             ),
             AutoSize = true,
             ForeColor = SystemColors.GrayText,
@@ -91,7 +99,7 @@ internal sealed class SettingsForm : Form
 
         var hotkeyGroup = new GroupBox
         {
-            Text = AppLocalization.Text("Горячая клавиша", "Keyboard shortcut"),
+            Text = AppLocalization.Text("Горячая клавиша", "Keyboard shortcut", "键盘快捷键"),
             Dock = DockStyle.Top,
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
@@ -139,7 +147,7 @@ internal sealed class SettingsForm : Form
 
         var appearanceGroup = new GroupBox
         {
-            Text = AppLocalization.Text("Внешний вид булавки", "Pin appearance"),
+            Text = AppLocalization.Text("Внешний вид булавки", "Pin appearance", "图钉外观"),
             Dock = DockStyle.Top,
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
@@ -166,19 +174,19 @@ internal sealed class SettingsForm : Form
         AddSettingRow(
             appearanceGrid,
             0,
-            AppLocalization.Text("Размер кнопки", "Button size"),
+            AppLocalization.Text("Размер кнопки", "Button size", "按钮大小"),
             _pinSizeInput
         );
         AddSettingRow(
             appearanceGrid,
             1,
-            AppLocalization.Text("Смещение по горизонтали", "Horizontal offset"),
+            AppLocalization.Text("Смещение по горизонтали", "Horizontal offset", "水平偏移"),
             _offsetXInput
         );
         AddSettingRow(
             appearanceGrid,
             2,
-            AppLocalization.Text("Смещение по вертикали", "Vertical offset"),
+            AppLocalization.Text("Смещение по вертикали", "Vertical offset", "垂直偏移"),
             _offsetYInput
         );
         _colorButton = new Button
@@ -193,12 +201,12 @@ internal sealed class SettingsForm : Form
         AddSettingRow(
             appearanceGrid,
             3,
-            AppLocalization.Text("Цвет закреплённой булавки", "Pinned icon color"),
+            AppLocalization.Text("Цвет закреплённой булавки", "Pinned icon color", "置顶时的图钉颜色"),
             _colorButton
         );
         var behaviorGroup = new GroupBox
         {
-            Text = AppLocalization.Text("Поведение", "Behavior"),
+            Text = AppLocalization.Text("Поведение", "Behavior", "行为"),
             Dock = DockStyle.Top,
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
@@ -226,7 +234,7 @@ internal sealed class SettingsForm : Form
 
         var languageLabel = new Label
         {
-            Text = "Язык интерфейса:",
+            Text = AppLocalization.Text("Язык интерфейса:", "Interface language:", "界面语言："),
             AutoSize = true,
             Margin = new Padding(0, 7, 10, 0),
         };
@@ -238,15 +246,10 @@ internal sealed class SettingsForm : Form
             Margin = new Padding(0, 3, 0, 3),
         };
 
-        _languageComboBox.Items.Add("Русский");
-        _languageComboBox.Items.Add("English");
+        foreach (var language in Languages)
+            _languageComboBox.Items.Add(language.Label);
 
-        _languageComboBox.SelectedIndex = settings.Language.Equals(
-            "en",
-            StringComparison.OrdinalIgnoreCase
-        )
-            ? 1
-            : 0;
+        SelectLanguage(settings.Language);
 
         languageLayout.Controls.Add(languageLabel);
         languageLayout.Controls.Add(_languageComboBox);
@@ -256,20 +259,22 @@ internal sealed class SettingsForm : Form
         _showButtonCheckBox = CreateBehaviorCheckBox(
             AppLocalization.Text(
                 "Показывать кнопку у активного окна",
-                "Show button near active window"
+                "Show button near active window",
+                "在活动窗口旁显示图钉"
             ),
             settings.ShowButton
         );
 
         _notificationsCheckBox = CreateBehaviorCheckBox(
-            AppLocalization.Text("Показывать уведомления", "Show notifications"),
+            AppLocalization.Text("Показывать уведомления", "Show notifications", "显示通知"),
             settings.ShowNotifications
         );
 
         _autostartCheckBox = CreateBehaviorCheckBox(
             AppLocalization.Text(
                 "Запускать PinWindow вместе с Windows",
-                "Run PinWindow with Windows"
+                "Run PinWindow with Windows",
+                "随 Windows 启动 PinWindow"
             ),
             settings.StartWithWindows
         );
@@ -321,7 +326,7 @@ internal sealed class SettingsForm : Form
 
         var bugReportLink = new LinkLabel
         {
-            Text = AppLocalization.Text("Сообщить об ошибке", "Bug report"),
+            Text = AppLocalization.Text("Сообщить об ошибке", "Bug report", "报告问题"),
             AutoSize = true,
             LinkBehavior = LinkBehavior.HoverUnderline,
             Margin = new Padding(10, 3, 0, 0),
@@ -356,7 +361,7 @@ internal sealed class SettingsForm : Form
 
         var saveButton = new Button
         {
-            Text = AppLocalization.Text("Сохранить", "Save"),
+            Text = AppLocalization.Text("Сохранить", "Save", "保存"),
             AutoSize = true,
             Padding = new Padding(12, 3, 12, 3),
         };
@@ -364,7 +369,7 @@ internal sealed class SettingsForm : Form
 
         var cancelButton = new Button
         {
-            Text = AppLocalization.Text("Отмена", "Cancel"),
+            Text = AppLocalization.Text("Отмена", "Cancel", "取消"),
             DialogResult = DialogResult.Cancel,
             AutoSize = true,
             Padding = new Padding(12, 3, 12, 3),
@@ -372,7 +377,7 @@ internal sealed class SettingsForm : Form
 
         var defaultsButton = new Button
         {
-            Text = AppLocalization.Text("По умолчанию", "Defaults"),
+            Text = AppLocalization.Text("По умолчанию", "Defaults", "恢复默认"),
             AutoSize = true,
             Padding = new Padding(8, 3, 8, 3),
             Margin = new Padding(0, 0, 16, 0),
@@ -514,14 +519,15 @@ internal sealed class SettingsForm : Form
         return luminance > 150 ? Color.Black : Color.White;
     }
 
+    private void SelectLanguage(string language)
+    {
+        var normalized = AppLocalization.NormalizeLanguage(language);
+        _languageComboBox.SelectedIndex = Array.FindIndex(Languages, option => option.Code == normalized);
+    }
+
     private void LoadValues(AppSettings settings)
     {
-        _languageComboBox.SelectedIndex = settings.Language.Equals(
-            "en",
-            StringComparison.OrdinalIgnoreCase
-        )
-            ? 1
-            : 0;
+        SelectLanguage(settings.Language);
         _controlCheckBox.Checked = settings.HotkeyControl;
         _altCheckBox.Checked = settings.HotkeyAlt;
         _shiftCheckBox.Checked = settings.HotkeyShift;
@@ -555,9 +561,10 @@ internal sealed class SettingsForm : Form
                 this,
                 AppLocalization.Text(
                     "Выберите хотя бы один модификатор: Ctrl, Alt, Shift или Win.",
-                    "Select at least one modifier: Ctrl, Alt, Shift, or Win."
+                    "Select at least one modifier: Ctrl, Alt, Shift, or Win.",
+                    "请至少选择一个修饰键：Ctrl、Alt、Shift 或 Win。"
                 ),
-                AppLocalization.Text("Горячая клавиша", "Keyboard shortcut"),
+                AppLocalization.Text("Горячая клавиша", "Keyboard shortcut", "键盘快捷键"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning
             );
@@ -568,8 +575,8 @@ internal sealed class SettingsForm : Form
         {
             MessageBox.Show(
                 this,
-                AppLocalization.Text("Выберите клавишу.", "Select a key."),
-                AppLocalization.Text("Горячая клавиша", "Keyboard shortcut"),
+                AppLocalization.Text("Выберите клавишу.", "Select a key.", "请选择一个按键。"),
+                AppLocalization.Text("Горячая клавиша", "Keyboard shortcut", "键盘快捷键"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning
             );
@@ -578,7 +585,7 @@ internal sealed class SettingsForm : Form
 
         var settings = new AppSettings
         {
-            Language = _languageComboBox.SelectedIndex == 1 ? "en" : "ru",
+            Language = Languages[Math.Max(0, _languageComboBox.SelectedIndex)].Code,
             ShowButton = _showButtonCheckBox.Checked,
             ShowNotifications = _notificationsCheckBox.Checked,
             StartWithWindows = _autostartCheckBox.Checked,
@@ -600,7 +607,7 @@ internal sealed class SettingsForm : Form
             MessageBox.Show(
                 this,
                 error,
-                AppLocalization.Text("Не удалось сохранить настройки", "Failed to save settings"),
+                AppLocalization.Text("Не удалось сохранить настройки", "Failed to save settings", "无法保存设置"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );

@@ -30,7 +30,7 @@ You can pin or unpin the active window using a small button near its title bar, 
 - Customizable pin button size and active color
 - Adjustable horizontal and vertical button position
 - Optional startup with Windows
-- Russian and English interface languages
+- Russian, English, and Simplified Chinese interface languages
 - Automatic update checks
 - Custom update notification window
 - GitHub and Bug Report links in Settings
@@ -117,7 +117,7 @@ Double-click the tray icon to open the settings window.
 
 PinWindow allows you to configure:
 
-- Interface language: Russian or English
+- Interface language: Russian, English, or Simplified Chinese
 - Global keyboard shortcut
 - Pin button visibility
 - Pin button size
