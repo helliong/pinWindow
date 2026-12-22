@@ -1090,19 +1090,40 @@ internal sealed class PinOverlayForm : Form
             : _isDarkTitleBar ? Color.FromArgb(235, 245, 245, 247)
             : Color.FromArgb(220, 42, 42, 46);
 
-        var shadowColor = _isDarkTitleBar
-            ? Color.FromArgb(90, 0, 0, 0)
-            : Color.FromArgb(70, 255, 255, 255);
+        if (_isPinned)
+        {
+            var shadowColor = _isDarkTitleBar
+                ? Color.FromArgb(90, 0, 0, 0)
+                : Color.FromArgb(70, 255, 255, 255);
 
-        DrawPin(
-            graphics,
-            centerX + 0.6f * scale,
-            centerY + 0.7f * scale,
-            scale,
-            shadowColor,
-            filled: _isPinned,
-            thicknessMultiplier: 1.65f
-        );
+            DrawPin(
+                graphics,
+                centerX + 0.6f * scale,
+                centerY + 0.7f * scale,
+                scale,
+                shadowColor,
+                filled: true,
+                thicknessMultiplier: 1.65f
+            );
+        }
+        else
+        {
+            // Некоторые приложения сами рисуют тёмный заголовок, не выставляя DWM dark mode.
+            // Светлый внешний контур сохраняет видимость тёмной булавки на таком фоне.
+            var outlineColor = _isDarkTitleBar
+                ? Color.FromArgb(245, 28, 28, 32)
+                : Color.FromArgb(245, 245, 245, 247);
+
+            DrawPin(
+                graphics,
+                centerX,
+                centerY,
+                scale,
+                outlineColor,
+                filled: false,
+                thicknessMultiplier: 2.6f
+            );
+        }
 
         DrawPin(
             graphics,

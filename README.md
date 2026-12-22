@@ -51,8 +51,8 @@ Available downloads:
 
 | File                                    | Description                     |      Size |
 | --------------------------------------- | ------------------------------- | --------: |
-| `PinWindowSetup-v3.3.3-win-x64.exe`     | Lightweight installer           |  ~2.07 MB |
-| `PinWindow-v3.3.3-portable-win-x64.exe` | Self-contained portable version | ~68.33 MB |
+| `PinWindowSetup-v3.3.4-win-x64.exe`     | Lightweight installer           |  ~2.18 MB |
+| `PinWindow-v3.3.4-portable-win-x64.exe` | Self-contained portable version | ~71.69 MB |
 | `SHA256SUMS.txt`                        | SHA-256 checksums               |         — |
 
 The installer is recommended for most users.
@@ -61,7 +61,7 @@ The installer is recommended for most users.
 
 ### Installer
 
-1. Download `PinWindowSetup-v3.3.3-win-x64.exe`.
+1. Download `PinWindowSetup-v3.3.4-win-x64.exe`.
 2. Run the installer.
 3. Select the installation folder and additional options.
 4. Complete the installation and launch PinWindow.
@@ -70,7 +70,7 @@ If .NET 8 Desktop Runtime is missing, the installer will download it from Micros
 
 ### Portable Version
 
-1. Download `PinWindow-v3.3.3-portable-win-x64.exe`.
+1. Download `PinWindow-v3.3.4-portable-win-x64.exe`.
 2. Move the file to any convenient folder.
 3. Run the application.
 
@@ -158,25 +158,19 @@ Settings are still stored separately in the current Windows user profile.
 
 ## Current Release
 
-### PinWindow v3.3.3
+### PinWindow v3.3.4
 
 Changes in this release:
 
-- Fixed the pin button disappearing after switching between applications or File Explorer windows
-- Fixed overlay recovery after using Snipping Tool or closing Telegram
-- Fixed the pin icon remaining on the desktop after closing the target window
-- Fixed incorrect pin icon positioning when switching or moving windows
-- Added Russian and English interface languages
-- Added the application version, GitHub, and Bug Report links to Settings
-- Added automatic update checks and a custom update notification window
-- Improved overlay stability and rendering performance
+- Added Simplified Chinese interface translation
+- Improved pin icon visibility on dark Windows 10 title bars, including apps that draw their own title bars
 
 ## Release Files
 
 ### Installer
 
 ```text
-PinWindowSetup-v3.3.3-win-x64.exe
+PinWindowSetup-v3.3.4-win-x64.exe
 ```
 
 A lightweight installer that downloads the .NET 8 Desktop Runtime from Microsoft if it is not already installed.
@@ -184,7 +178,7 @@ A lightweight installer that downloads the .NET 8 Desktop Runtime from Microsoft
 ### Portable Version
 
 ```text
-PinWindow-v3.3.3-portable-win-x64.exe
+PinWindow-v3.3.4-portable-win-x64.exe
 ```
 
 A self-contained portable version that does not require installation or a separate .NET runtime.
@@ -194,13 +188,13 @@ A self-contained portable version that does not require installation or a separa
 ### Installer
 
 ```text
-D5596EC14E42AB24E26E151D23035F56C792747D2AD426444738AF106BAAACB2
+06ACD3BA9F9EA3347FEE8675453CE8848DA5E8ADA8FE42E5131B584F879AE660
 ```
 
 ### Portable Version
 
 ```text
-4022EC6323DCC6748B4A6FF35ECDBB2FA76F511AA8E124893598DBA3836AD14B
+7080BFA0CAA95991B340D0FD994D80A6B94CEE9128336126E34C5FBB7B72188C
 ```
 
 ## Verify the Download
@@ -210,13 +204,13 @@ Open PowerShell in the folder containing the downloaded files.
 Verify the installer:
 
 ```powershell
-Get-FileHash ".\PinWindowSetup-v3.3.3-win-x64.exe" -Algorithm SHA256
+Get-FileHash ".\PinWindowSetup-v3.3.4-win-x64.exe" -Algorithm SHA256
 ```
 
 Verify the portable version:
 
 ```powershell
-Get-FileHash ".\PinWindow-v3.3.3-portable-win-x64.exe" -Algorithm SHA256
+Get-FileHash ".\PinWindow-v3.3.4-portable-win-x64.exe" -Algorithm SHA256
 ```
 
 The returned hashes must match the checksums published above and in `SHA256SUMS.txt`.
@@ -275,7 +269,7 @@ dotnet build -c Release
 ```powershell
 powershell -ExecutionPolicy Bypass `
     -File ".\scripts\publish-installer.ps1" `
-    -Version 3.3.3
+    -Version 3.3.4
 ```
 
 The installer will be created in:
@@ -329,6 +323,10 @@ Before submitting a pull request, make sure the project builds successfully:
 ```powershell
 dotnet build
 ```
+
+## Support the Author
+
+If you'd like to support my work, you can make an optional donation on [Boosty](https://boosty.to/helliong/donate).
 
 ## Author
 

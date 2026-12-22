@@ -1,6 +1,6 @@
 param(
     [ValidatePattern('^\d+\.\d+\.\d+$')]
-    [string]$Version = "3.3.2"
+    [string]$Version = "3.3.4"
 )
 
 $ErrorActionPreference = "Stop"
@@ -46,10 +46,13 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $programFiles = [Environment]::GetFolderPath("ProgramFiles")
+$localPrograms = Join-Path ([Environment]::GetFolderPath("LocalApplicationData")) "Programs"
 
 $innoCandidates = @(
     (Join-Path $programFiles "Inno Setup 7\ISCC.exe"),
-    (Join-Path $programFiles "Inno Setup 6\ISCC.exe")
+    (Join-Path $programFiles "Inno Setup 6\ISCC.exe"),
+    (Join-Path $localPrograms "Inno Setup 7\ISCC.exe"),
+    (Join-Path $localPrograms "Inno Setup 6\ISCC.exe")
 )
 
 $innoCompiler = $innoCandidates |
