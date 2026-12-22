@@ -325,6 +325,10 @@ artifacts\portable\publish\
 dotnet build
 ```
 
+## Поддержать автора
+
+Если хотите поддержать мою работу, можно сделать добровольное пожертвование на [Boosty](https://boosty.to/helliong/donate).
+
 ## Автор
 
 Разработчик: [helliong](https://github.com/helliong).

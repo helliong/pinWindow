@@ -324,6 +324,10 @@ Before submitting a pull request, make sure the project builds successfully:
 dotnet build
 ```
 
+## Support the Author
+
+If you'd like to support my work, you can make an optional donation on [Boosty](https://boosty.to/helliong/donate).
+
 ## Author
 
 Developed by [helliong](https://github.com/helliong).
