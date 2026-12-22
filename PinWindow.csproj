@@ -8,7 +8,7 @@
     <AssemblyName>PinWindow</AssemblyName>
     <RootNamespace>PinWindow</RootNamespace>
     <ApplicationIcon>PinWindow.ico</ApplicationIcon>
-    <Version>3.3.3</Version>
+    <Version>3.3.4</Version>
     <Authors>helliong</Authors>
     <Description>Закрепление активного окна поверх остальных с помощью кнопки в заголовке или горячей клавиши.</Description>
   </PropertyGroup>
