@@ -4,7 +4,7 @@ internal sealed class UpdateAvailableForm : Form
 {
     public UpdateAvailableForm(Version currentVersion, Version latestVersion, Action downloadUpdate)
     {
-        Text = AppLocalization.Text("Обновление PinWindow", "PinWindow Update");
+        Text = AppLocalization.Text("Обновление PinWindow", "PinWindow Update", "PinWindow 更新");
 
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -34,7 +34,7 @@ internal sealed class UpdateAvailableForm : Form
 
         var heading = new Label
         {
-            Text = AppLocalization.Text("Доступна новая версия", "A new version is available"),
+            Text = AppLocalization.Text("Доступна новая версия", "A new version is available", "发现新版本"),
             AutoSize = true,
             Font = new Font(Font.FontFamily, 15F, FontStyle.Bold),
             Margin = new Padding(0, 0, 0, 10),
@@ -46,7 +46,8 @@ internal sealed class UpdateAvailableForm : Form
         {
             Text = AppLocalization.Text(
                 "Доступно обновление PinWindow. Рекомендуется установить последнюю версию.",
-                "A PinWindow update is available. Installing the latest version is recommended."
+                "A PinWindow update is available. Installing the latest version is recommended.",
+                "PinWindow 有可用更新，建议安装最新版本。"
             ),
             AutoSize = true,
             MaximumSize = new Size(390, 0),
@@ -59,7 +60,8 @@ internal sealed class UpdateAvailableForm : Form
         {
             Text = AppLocalization.Text(
                 $"Текущая версия: {FormatVersion(currentVersion)}\nНовая версия: {FormatVersion(latestVersion)}",
-                $"Current version: {FormatVersion(currentVersion)}\nNew version: {FormatVersion(latestVersion)}"
+                $"Current version: {FormatVersion(currentVersion)}\nNew version: {FormatVersion(latestVersion)}",
+                $"当前版本：{FormatVersion(currentVersion)}\n新版本：{FormatVersion(latestVersion)}"
             ),
             AutoSize = true,
             ForeColor = SystemColors.GrayText,
@@ -81,7 +83,7 @@ internal sealed class UpdateAvailableForm : Form
 
         var downloadButton = new Button
         {
-            Text = AppLocalization.Text("Скачать", "Download"),
+            Text = AppLocalization.Text("Скачать", "Download", "下载"),
             AutoSize = true,
             Padding = new Padding(14, 4, 14, 4),
         };
@@ -94,7 +96,7 @@ internal sealed class UpdateAvailableForm : Form
 
         var laterButton = new Button
         {
-            Text = AppLocalization.Text("Позже", "Later"),
+            Text = AppLocalization.Text("Позже", "Later", "稍后"),
             AutoSize = true,
             Padding = new Padding(14, 4, 14, 4),
             DialogResult = DialogResult.Cancel,

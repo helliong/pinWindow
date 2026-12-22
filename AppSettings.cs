@@ -41,7 +41,7 @@ internal sealed class AppSettings
 
     public void Normalize()
     {
-        Language = Language.Equals("en", StringComparison.OrdinalIgnoreCase) ? "en" : "ru";
+        Language = AppLocalization.NormalizeLanguage(Language);
 
         PinSize = Math.Clamp(PinSize, 20, 42);
 

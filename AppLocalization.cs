@@ -6,13 +6,26 @@ internal static class AppLocalization
 
     public static string Language => _language;
 
-    public static bool IsEnglish => _language.Equals("en", StringComparison.OrdinalIgnoreCase);
-
-    public static void SetLanguage(string? language)
+    public static string NormalizeLanguage(string? language)
     {
-        _language =
-            language?.Equals("en", StringComparison.OrdinalIgnoreCase) == true ? "en" : "ru";
+        if (string.Equals(language, "en", StringComparison.OrdinalIgnoreCase))
+            return "en";
+        if (
+            string.Equals(language, "zh", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(language, "zh-CN", StringComparison.OrdinalIgnoreCase)
+        )
+            return "zh";
+
+        return "ru";
     }
 
-    public static string Text(string russian, string english) => IsEnglish ? english : russian;
+    public static void SetLanguage(string? language) => _language = NormalizeLanguage(language);
+
+    public static string Text(string russian, string english, string simplifiedChinese) =>
+        _language switch
+        {
+            "en" => english,
+            "zh" => simplifiedChinese,
+            _ => russian,
+        };
 }
